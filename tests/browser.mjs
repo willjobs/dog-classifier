@@ -69,6 +69,18 @@ try {
 
   await page.goto(url);
   assert.equal(getModelRequests().length, 0);
+  const examplePhotos = await page.locator('#examples img').evaluateAll(async images => {
+    await Promise.all(images.map(image => image.decode()));
+    return images.map(image => {
+      const { width, height } = image.getBoundingClientRect();
+      return { width, height, fit: getComputedStyle(image).objectFit };
+    });
+  });
+  assert.equal(examplePhotos.length, 3);
+  for (const { width, height, fit } of examplePhotos) {
+    assert.ok(width > 0 && Math.abs(width - height) <= 1, 'example photo must fit a square');
+    assert.equal(fit, 'contain', 'show the whole example photo');
+  }
   const cold = await classify({ label: 'Beagle' });
   const downloadCount = getModelRequests().length;
   assert.ok(downloadCount >= 1);
@@ -76,6 +88,32 @@ try {
   assert.ok(manifest.artifacts[cold.variant]);
   if (process.env.DOG_TEST_FAIL_PORTABLE) assert.equal(cold.variant, 'fp32');
   if (process.env.DOG_TEST_EXPECT_PROVIDER) assert.equal(cold.backend, process.env.DOG_TEST_EXPECT_PROVIDER);
+  const photoButton = page.getByRole('button', { name: 'Enlarge Beagle photo' });
+  const photoPopover = photoButton.locator('.photo-popover');
+  const canHover = await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches);
+  if (canHover) {
+    await photoButton.hover();
+    await photoPopover.waitFor({ state: 'visible' });
+    const [thumbnail, enlarged] = await Promise.all([photoButton.boundingBox(), photoPopover.boundingBox()]);
+    assert.ok(enlarged.width > thumbnail.width * 2, 'hover preview must be larger than the thumbnail');
+    await photoPopover.hover();
+    await page.keyboard.press('Escape');
+    await photoPopover.waitFor({ state: 'hidden' });
+  } else {
+    assert.equal(await photoPopover.isVisible(), false);
+  }
+  if (process.env.DOG_TEST_DEVICE) await photoButton.tap();
+  else await photoButton.click();
+  const photoDialog = page.getByRole('dialog', { name: 'Beagle' });
+  await photoDialog.waitFor({ state: 'visible' });
+  assert.match(await photoDialog.locator('img').getAttribute('src'), /\/example_dogs\/beagle\.jpg$/);
+  assert.equal(await photoDialog.locator('img').evaluate(async image => {
+    await image.decode();
+    return image.naturalWidth > 0;
+  }), true);
+  if (process.env.DOG_TEST_DEVICE) await photoDialog.getByRole('button', { name: 'Close photo' }).tap();
+  else await page.keyboard.press('Escape');
+  await photoDialog.waitFor({ state: 'hidden' });
   const repeated = await classify({ label: 'Golden Retriever' });
   assert.equal(getModelRequests().length, downloadCount);
   assert.equal(repeated.sessionReused, true);

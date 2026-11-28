@@ -9,6 +9,9 @@ const progress = document.querySelector('#progress');
 const predictions = document.querySelector('#predictions');
 const backend = document.querySelector('#backend');
 const retry = document.querySelector('#retry');
+const photoDialog = document.querySelector('.photo-preview');
+const dialogImage = photoDialog.querySelector('.photo-preview-image');
+const dialogCaption = photoDialog.querySelector('.photo-preview-caption');
 const formatMB = bytes => (bytes / 1_000_000).toFixed(1);
 
 let worker;
@@ -21,13 +24,40 @@ function exampleUrl(label) {
   return new URL(`example_dogs/${encodeURIComponent(label.replaceAll(' ', '').toLowerCase())}.jpg`, root);
 }
 
+function predictionPhoto(label) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'prediction-photo';
+  button.setAttribute('aria-label', `Enlarge ${label} photo`);
+  button.setAttribute('aria-haspopup', 'dialog');
+
+  const thumbnail = document.createElement('img');
+  thumbnail.className = 'prediction-thumbnail';
+  thumbnail.src = exampleUrl(label);
+  thumbnail.alt = '';
+  thumbnail.loading = 'lazy';
+
+  const popover = document.createElement('span');
+  popover.className = 'photo-popover';
+  popover.setAttribute('aria-hidden', 'true');
+  const enlarged = thumbnail.cloneNode();
+  enlarged.removeAttribute('class');
+  popover.append(enlarged);
+  button.append(thumbnail, popover);
+
+  button.addEventListener('pointerleave', () => { delete button.dataset.previewDismissed; });
+  button.addEventListener('click', () => {
+    button.dataset.previewDismissed = '';
+    dialogCaption.textContent = label;
+    dialogImage.src = thumbnail.src;
+    photoDialog.showModal();
+  });
+  return button;
+}
+
 function render(results) {
   const rows = results.map(({ label, confidence }) => {
     const row = document.createElement('li');
-    const image = document.createElement('img');
-    image.src = exampleUrl(label);
-    image.alt = '';
-    image.loading = 'lazy';
     const description = document.createElement('div');
     const name = document.createElement('strong');
     name.textContent = label;
@@ -38,7 +68,7 @@ function render(results) {
     description.append(name, meter);
     const value = document.createElement('span');
     value.textContent = `${(100 * confidence).toFixed(2)}%`;
-    row.append(image, description, value);
+    row.append(predictionPhoto(label), description, value);
     return row;
   });
   predictions.replaceChildren(...rows);
@@ -94,6 +124,7 @@ function createWorker() {
 }
 
 function reset() {
+  if (photoDialog.open) photoDialog.close();
   predictions.hidden = true;
   backend.hidden = true;
   retry.hidden = true;
@@ -128,6 +159,14 @@ fileInput.addEventListener('change', () => {
   fileInput.value = '';
 });
 preview.addEventListener('error', () => { preview.hidden = true; });
+photoDialog.addEventListener('click', event => {
+  if (event.target === photoDialog) photoDialog.close();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || photoDialog.open) return;
+  const hovered = predictions.querySelector('.prediction-photo:hover');
+  if (hovered) hovered.dataset.previewDismissed = '';
+});
 retry.addEventListener('click', () => classify(latestFile));
 dropZone.addEventListener('dragover', event => {
   event.preventDefault();

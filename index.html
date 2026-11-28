@@ -10,13 +10,13 @@
   <body>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">🐾</span> Dog Breed Classifier</a>
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">🐾︎</span> Dog Breed Classifier</a>
         <a href="https://willjobs.com">By Will Jobs</a>
       </div>
     </header>
     <main class="shell">
       <section class="hero">
-        <h1>What breed is that dog?</h1>
+        <h1>What breed is <em>that dog?</em></h1>
         <p>Choose a photo to see the model’s five most likely breeds.</p>
       </section>
       <div class="workspace">
@@ -51,6 +51,15 @@
         <p><a href="./dog_breeds.html">Browse all supported breeds</a> · <a href="https://github.com/willjobs/dog-classifier">View training code</a></p>
       </details>
     </main>
+    <dialog class="photo-preview" aria-labelledby="photo-preview-caption">
+      <figure>
+        <img class="photo-preview-image" alt="">
+        <figcaption class="photo-preview-caption" id="photo-preview-caption"></figcaption>
+      </figure>
+      <form method="dialog">
+        <button class="photo-preview-close" type="submit" aria-label="Close photo" autofocus>×</button>
+      </form>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
