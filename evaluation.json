@@ -1,0 +1,49 @@
+{
+  "images": 150,
+  "labeled": 150,
+  "classCoverage": 150,
+  "unmappedFiles": [],
+  "paths": {
+    "pytorch": {
+      "bytes": 103489479,
+      "correctTop1": 116,
+      "correctTop5": 145,
+      "top1Agreement": 150,
+      "meanAbsProbabilityDelta": 0.0,
+      "maxAbsProbabilityDelta": 0.0,
+      "meanMsPerImage": 13.440946099999564,
+      "disagreements": []
+    },
+    "fp32": {
+      "bytes": 102719674,
+      "correctTop1": 116,
+      "correctTop5": 145,
+      "top1Agreement": 150,
+      "meanAbsProbabilityDelta": 5.124258350974742e-09,
+      "maxAbsProbabilityDelta": 2.7120113372802734e-06,
+      "meanMsPerImage": 7.04162394666658,
+      "disagreements": []
+    },
+    "fp16Weights": {
+      "bytes": 51402696,
+      "correctTop1": 116,
+      "correctTop5": 145,
+      "top1Agreement": 150,
+      "meanAbsProbabilityDelta": 6.335913440125296e-06,
+      "maxAbsProbabilityDelta": 0.00342637300491333,
+      "meanMsPerImage": 6.859823966666833,
+      "disagreements": []
+    },
+    "fp16": {
+      "bytes": 51379885,
+      "correctTop1": 116,
+      "correctTop5": 145,
+      "top1Agreement": 150,
+      "meanAbsProbabilityDelta": 7.525922228523996e-06,
+      "maxAbsProbabilityDelta": 0.004200547933578491,
+      "meanMsPerImage": 11.508013093333224,
+      "disagreements": []
+    }
+  },
+  "dataset": "Tracked example_dogs JPEGs, labels inferred from filenames"
+}

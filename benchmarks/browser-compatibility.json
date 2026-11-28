@@ -1,0 +1,278 @@
+{
+  "testHost": "Debian 13, Linux x86-64, loopback HTTP with no cross-origin isolation",
+  "onnxruntimeWeb": "1.31.1",
+  "edge": {
+    "devicePreset": null,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "adapter": null,
+    "crossOriginIsolated": false,
+    "modelRequests": [
+      "/streamlit-dogs/models/fp16-weights-f790a66764da.onnx"
+    ],
+    "cold": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "fetch",
+      "loadMs": 2750.2999999998137,
+      "initMs": 7198.5,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "inferenceMs": 753.1999999997206,
+      "totalMs": 11889.688712
+    },
+    "warm": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "IndexedDB",
+      "loadMs": 889.8000000002794,
+      "initMs": 5952.899999999907,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "inferenceMs": 444.89999999990687,
+      "totalMs": 7821.763083000002
+    },
+    "repeated": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "fetch",
+      "loadMs": 0,
+      "initMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "inferenceMs": 695.2000000001863,
+      "totalMs": 1276.0507399999988
+    },
+    "rotated": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "IndexedDB",
+      "loadMs": 0,
+      "initMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "inferenceMs": 315.39999999990687,
+      "totalMs": 1019.8000199999988
+    },
+    "evaluations": [
+      {
+        "top1": 116,
+        "top5": 145,
+        "top1Agreement": 150,
+        "disagreements": [],
+        "maxAbsProbabilityDelta": 0.0034257260743894014,
+        "meanAbsProbabilityDelta": 0.00000633515461889083,
+        "meanInferenceMs": 196.21466666663687,
+        "backend": "wasm",
+        "variant": "fp16Weights",
+        "images": 150
+      }
+    ],
+    "browserVersion": "158.0.4370.45"
+  },
+  "firefox": {
+    "browser": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0",
+    "browserName": "firefox",
+    "browserVersion": "153.5.1",
+    "platform": "linux",
+    "crossOriginIsolated": false,
+    "modelRequests": [
+      "/streamlit-dogs/models/fp16-weights-f790a66764da.onnx"
+    ],
+    "cold": {
+      "backend": "wasm",
+      "inferenceMs": 777,
+      "initMs": 5215,
+      "loadMs": 5208,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "source": "fetch",
+      "variant": "fp16Weights"
+    },
+    "repeated": {
+      "backend": "wasm",
+      "inferenceMs": 812,
+      "initMs": 0,
+      "loadMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "source": "fetch",
+      "variant": "fp16Weights"
+    },
+    "warm": {
+      "backend": "wasm",
+      "inferenceMs": 318,
+      "initMs": 1875,
+      "loadMs": 1628,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "source": "IndexedDB",
+      "variant": "fp16Weights"
+    },
+    "rotated": {
+      "backend": "wasm",
+      "inferenceMs": 457,
+      "initMs": 0,
+      "loadMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "source": "IndexedDB",
+      "variant": "fp16Weights"
+    },
+    "platformNote": "Firefox ESR via GeckoDriver on Linux x86-64"
+  },
+  "webkitGtk": {
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+    "crossOriginIsolated": false,
+    "cold": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "fetch",
+      "loadMs": 2890,
+      "initMs": 13029,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "inferenceMs": 109
+    },
+    "repeated": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "fetch",
+      "loadMs": 0,
+      "initMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "inferenceMs": 419
+    },
+    "warm": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "IndexedDB",
+      "loadMs": 1293,
+      "initMs": 4450,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "inferenceMs": 151
+    },
+    "rotated": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "IndexedDB",
+      "loadMs": 0,
+      "initMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "inferenceMs": 386
+    },
+    "modelRequests": [
+      "/streamlit-dogs/models/fp16-weights-f790a66764da.onnx"
+    ],
+    "runtimeRequests": [
+      "/streamlit-dogs/runtime/ort-wasm-simd-threaded.mjs",
+      "/streamlit-dogs/runtime/ort-wasm-simd-threaded.wasm",
+      "/streamlit-dogs/runtime/ort-wasm-simd-threaded.mjs",
+      "/streamlit-dogs/runtime/ort-wasm-simd-threaded.wasm"
+    ],
+    "webkitVersion": "2.52.6",
+    "platformNote": "Linux MiniBrowser with writable browser data. The test supplied the JPEG fixture through the file input programmatically."
+  },
+  "pixel5Emulation": {
+    "devicePreset": "Pixel 5",
+    "browser": "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.25 Mobile Safari/537.36",
+    "adapter": null,
+    "crossOriginIsolated": false,
+    "modelRequests": [
+      "/streamlit-dogs/models/fp16-weights-f790a66764da.onnx"
+    ],
+    "cold": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "fetch",
+      "loadMs": 3415.7000000001863,
+      "initMs": 6619.800000000279,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "inferenceMs": 986.7999999998137,
+      "totalMs": 12604.352856
+    },
+    "warm": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "IndexedDB",
+      "loadMs": 749.6000000000931,
+      "initMs": 4052.600000000093,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": false,
+      "inferenceMs": 842.5,
+      "totalMs": 6505.066756
+    },
+    "repeated": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "fetch",
+      "loadMs": 0,
+      "initMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "inferenceMs": 828.7000000001863,
+      "totalMs": 1500.3479509999997
+    },
+    "rotated": {
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "source": "IndexedDB",
+      "loadMs": 0,
+      "initMs": 0,
+      "probeMaxLogitDelta": 0.002755403518676758,
+      "sessionReused": true,
+      "inferenceMs": 1497.3999999999069,
+      "totalMs": 2088.239026000003
+    },
+    "evaluations": [],
+    "platformNote": "Desktop Chromium 156 emulating viewport, touch, and user agent on Linux x86-64."
+  },
+  "softwareWebGPU": {
+    "runtime": "ONNX Runtime Web 1.31.1 with native Dawn in Node",
+    "adapter": "llvmpipe: Mesa 25.0.7-2+deb13u1 (LLVM 19.1.7) 0.0.1",
+    "fallback": true,
+    "shaderF16": true,
+    "model": "fp16-55cd47d42077.onnx",
+    "probeDelta": 0.033847928047180176,
+    "sample": "Six spread-out examples and eight closest PyTorch top-two predictions",
+    "images": 14,
+    "top1Agreement": 14,
+    "correctTop1": 7,
+    "correctTop5": 12,
+    "baselineTop1": 7,
+    "baselineTop5": 12,
+    "maxAbsProbabilityDelta": 0.018204414166500982,
+    "meanAbsProbabilityDelta": 0.00010037774798694147,
+    "disagreements": [],
+    "meanInferenceMs": 1087.7313275000001,
+    "platformNote": "Linux CPU Vulkan software adapter. This run used the same ONNX Runtime Web WebGPU entry point through native Dawn in Node."
+  },
+  "remaining": [
+    "Hardware WebGPU",
+    "Firefox on Apple Silicon",
+    "Safari on macOS or iOS",
+    "Physical mobile browsers"
+  ],
+  "chromiumSoftwareWebGPU": {
+    "adapter": {
+      "architecture": "swiftshader",
+      "shaderF16": false
+    },
+    "productionBackend": "wasm",
+    "forcedEvaluation": {
+      "top1": 3,
+      "top5": 3,
+      "top1Agreement": 3,
+      "disagreements": [],
+      "maxAbsProbabilityDelta": 1.5886348592175636e-7,
+      "meanAbsProbabilityDelta": 9.240630143281336e-10,
+      "meanInferenceMs": 8767.099999999939,
+      "backend": "webgpu",
+      "variant": "fp32",
+      "images": 3
+    }
+  }
+}

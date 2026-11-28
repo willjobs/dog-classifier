@@ -1,0 +1,56 @@
+{
+  "devicePreset": null,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "adapter": null,
+  "crossOriginIsolated": false,
+  "modelRequests": [
+    "/streamlit-dogs/models/fp16-weights-f790a66764da.onnx",
+    "/streamlit-dogs/models/fp32-131c046db758.onnx",
+    "/streamlit-dogs/models/fp16-weights-f790a66764da.onnx"
+  ],
+  "cold": {
+    "backend": "wasm",
+    "variant": "fp32",
+    "source": "fetch",
+    "loadMs": 3817.3000000002794,
+    "initMs": 6446.5999999996275,
+    "probeMaxLogitDelta": 0.0000017881393432617188,
+    "sessionReused": false,
+    "inferenceMs": 695.3000000002794,
+    "totalMs": 12331.311794000001
+  },
+  "warm": {
+    "backend": "wasm",
+    "variant": "fp32",
+    "source": "IndexedDB",
+    "loadMs": 1690.5,
+    "initMs": 6272.4000000003725,
+    "probeMaxLogitDelta": 0.0000017881393432617188,
+    "sessionReused": false,
+    "inferenceMs": 544.8000000002794,
+    "totalMs": 9137.399769
+  },
+  "repeated": {
+    "backend": "wasm",
+    "variant": "fp32",
+    "source": "fetch",
+    "loadMs": 0,
+    "initMs": 0,
+    "probeMaxLogitDelta": 0.0000017881393432617188,
+    "sessionReused": true,
+    "inferenceMs": 191.10000000009313,
+    "totalMs": 549.7418529999995
+  },
+  "rotated": {
+    "backend": "wasm",
+    "variant": "fp32",
+    "source": "IndexedDB",
+    "loadMs": 0,
+    "initMs": 0,
+    "probeMaxLogitDelta": 0.0000017881393432617188,
+    "sessionReused": true,
+    "inferenceMs": 556.1000000000931,
+    "totalMs": 1162.7416599999997
+  },
+  "evaluations": []
+}

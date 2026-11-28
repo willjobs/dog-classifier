@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Identify dog breeds in a photo with a ResNet-50 model that runs in your browser.">
+    <title>Dog Breed Classifier · Will Jobs</title>
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">🐾</span> Dog Breed Classifier</a>
+        <a href="https://willjobs.com">By Will Jobs</a>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <h1>What breed is that dog?</h1>
+        <p>Choose a photo to see the model’s five most likely breeds.</p>
+      </section>
+      <div class="workspace">
+        <section class="card photo-card" aria-labelledby="photo-title">
+          <h2 id="photo-title">Your photo</h2>
+          <label class="upload" id="drop-zone">
+            <input id="file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+            <span class="upload-instructions">
+              <strong>Choose a photo</strong>
+              <span>or drop a JPEG or PNG here</span>
+            </span>
+          </label>
+          <img id="preview" alt="Selected dog photo" hidden>
+          <div class="examples">
+            <p>Try an example</p>
+            <div class="example-buttons" id="examples"></div>
+          </div>
+          <p class="privacy">Your photo stays in your browser.</p>
+        </section>
+        <section class="card results-card" aria-labelledby="results-title">
+          <h2 id="results-title">Breed predictions</h2>
+          <p id="status" role="status" aria-live="polite">Choose a photo or try an example to get started.</p>
+          <progress id="progress" hidden aria-label="Model download"></progress>
+          <button id="retry" class="retry" type="button" hidden>Try again</button>
+          <ol id="predictions" hidden></ol>
+          <p id="backend" class="backend" hidden></p>
+        </section>
+      </div>
+      <details class="about">
+        <summary>About the model</summary>
+        <p>This classifier uses a ResNet-50 fine-tuned with fastai on internet photos of 150 dog breeds.</p>
+        <p><a href="./dog_breeds.html">Browse all supported breeds</a> · <a href="https://github.com/willjobs/dog-classifier">View training code</a></p>
+      </details>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

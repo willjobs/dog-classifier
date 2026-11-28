@@ -1,0 +1,68 @@
+{
+  "Beagle": [
+    {
+      "label": "Beagle",
+      "confidence": 0.8300052881240845
+    },
+    {
+      "label": "Bluetick",
+      "confidence": 0.057915281504392624
+    },
+    {
+      "label": "Basset Hound",
+      "confidence": 0.032635822892189026
+    },
+    {
+      "label": "Walker Hound",
+      "confidence": 0.026785463094711304
+    },
+    {
+      "label": "English Foxhound",
+      "confidence": 0.020332016050815582
+    }
+  ],
+  "Golden Retriever": [
+    {
+      "label": "Irish Setter",
+      "confidence": 0.8374485373497009
+    },
+    {
+      "label": "Golden Retriever",
+      "confidence": 0.05719626322388649
+    },
+    {
+      "label": "English Setter",
+      "confidence": 0.02441253513097763
+    },
+    {
+      "label": "Dachshund",
+      "confidence": 0.017860030755400658
+    },
+    {
+      "label": "Brittany Spaniel",
+      "confidence": 0.017300724983215332
+    }
+  ],
+  "rotated.jpg": [
+    {
+      "label": "Beagle",
+      "confidence": 0.8167495727539062
+    },
+    {
+      "label": "Bluetick",
+      "confidence": 0.05905318632721901
+    },
+    {
+      "label": "Basset Hound",
+      "confidence": 0.03613920509815216
+    },
+    {
+      "label": "Walker Hound",
+      "confidence": 0.025458795949816704
+    },
+    {
+      "label": "English Foxhound",
+      "confidence": 0.024187490344047546
+    }
+  ]
+}

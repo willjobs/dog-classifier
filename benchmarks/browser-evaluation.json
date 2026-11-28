@@ -1,0 +1,97 @@
+{
+  "devicePreset": null,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "adapter": null,
+  "crossOriginIsolated": false,
+  "modelRequests": [
+    "/streamlit-dogs/models/fp16-weights-f790a66764da.onnx"
+  ],
+  "runtimeRequests": [
+    "/streamlit-dogs/runtime/ort-wasm-simd-threaded.wasm",
+    "/streamlit-dogs/runtime/ort-wasm-simd-threaded.wasm"
+  ],
+  "cold": {
+    "backend": "wasm",
+    "variant": "fp16Weights",
+    "source": "fetch",
+    "loadMs": 511.40000000037253,
+    "initMs": 1854.8000000002794,
+    "probeMaxLogitDelta": 0.002755403518676758,
+    "sessionReused": false,
+    "inferenceMs": 124.20000000018626,
+    "totalMs": 2759.7816190000003
+  },
+  "warm": {
+    "backend": "wasm",
+    "variant": "fp16Weights",
+    "source": "IndexedDB",
+    "loadMs": 98.20000000018626,
+    "initMs": 716.1999999997206,
+    "probeMaxLogitDelta": 0.002755403518676758,
+    "sessionReused": false,
+    "inferenceMs": 114.70000000018626,
+    "totalMs": 1058.0059239999991
+  },
+  "repeated": {
+    "backend": "wasm",
+    "variant": "fp16Weights",
+    "source": "fetch",
+    "loadMs": 0,
+    "initMs": 0,
+    "probeMaxLogitDelta": 0.002755403518676758,
+    "sessionReused": true,
+    "inferenceMs": 74.89999999990687,
+    "totalMs": 174.11818200000016
+  },
+  "rotated": {
+    "backend": "wasm",
+    "variant": "fp16Weights",
+    "source": "IndexedDB",
+    "loadMs": 0,
+    "initMs": 0,
+    "probeMaxLogitDelta": 0.002755403518676758,
+    "sessionReused": true,
+    "inferenceMs": 84,
+    "totalMs": 126.93662199999926
+  },
+  "evaluations": [
+    {
+      "top1": 116,
+      "top5": 145,
+      "top1Agreement": 150,
+      "disagreements": [],
+      "maxAbsProbabilityDelta": 0.0034257260743894014,
+      "meanAbsProbabilityDelta": 0.00000633515461889083,
+      "meanInferenceMs": 211.71466666663065,
+      "backend": "wasm",
+      "variant": "fp16Weights",
+      "images": 150
+    },
+    {
+      "top1": 116,
+      "top5": 145,
+      "top1Agreement": 150,
+      "disagreements": [],
+      "maxAbsProbabilityDelta": 0.000004461055590543328,
+      "meanAbsProbabilityDelta": 1.0295187434094273e-8,
+      "meanInferenceMs": 107.3593333333265,
+      "backend": "wasm",
+      "variant": "fp32",
+      "images": 150
+    },
+    {
+      "top1": 116,
+      "top5": 145,
+      "top1Agreement": 150,
+      "disagreements": [],
+      "maxAbsProbabilityDelta": 0.004187315908946332,
+      "meanAbsProbabilityDelta": 0.000007518934638299122,
+      "meanInferenceMs": 80.15866666668406,
+      "backend": "wasm",
+      "variant": "fp16",
+      "images": 150
+    }
+  ],
+  "onnxruntimeWeb": "1.31.1",
+  "evaluationNote": "The full parity runs overlapped other browser tests. Inference times are descriptive."
+}
