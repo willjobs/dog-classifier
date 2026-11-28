@@ -35,7 +35,9 @@ def main():
     tensor.numpy().astype("<f4").tofile(directory / "asymmetric.nchw.f32")
     paths = {
         "Beagle": ROOT / "example_dogs/beagle.jpg",
+        "Dalmatian": ROOT / "example_dogs/dalmatian.jpg",
         "Golden Retriever": ROOT / "example_dogs/goldenretriever.jpg",
+        "Shiba Inu": ROOT / "example_dogs/shibainu.jpg",
         "rotated.jpg": rotated,
     }
     reference = {}

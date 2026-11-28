@@ -21,6 +21,28 @@
       "confidence": 0.020332016050815582
     }
   ],
+  "Dalmatian": [
+    {
+      "label": "Dalmatian",
+      "confidence": 1.0
+    },
+    {
+      "label": "Great Dane",
+      "confidence": 1.8568384163586416e-08
+    },
+    {
+      "label": "English Setter",
+      "confidence": 1.850036746020578e-08
+    },
+    {
+      "label": "Labrador Retriever",
+      "confidence": 6.380654671289676e-09
+    },
+    {
+      "label": "Anatolian Shepherd Dog",
+      "confidence": 9.99671234680477e-10
+    }
+  ],
   "Golden Retriever": [
     {
       "label": "Irish Setter",
@@ -41,6 +63,28 @@
     {
       "label": "Brittany Spaniel",
       "confidence": 0.017300724983215332
+    }
+  ],
+  "Shiba Inu": [
+    {
+      "label": "Shiba Inu",
+      "confidence": 0.9837527275085449
+    },
+    {
+      "label": "Akita",
+      "confidence": 0.010266713798046112
+    },
+    {
+      "label": "Carolina Dog",
+      "confidence": 0.002328600035980344
+    },
+    {
+      "label": "Schipperke",
+      "confidence": 0.0015556664438918233
+    },
+    {
+      "label": "Basenji",
+      "confidence": 0.0007179573876783252
     }
   ],
   "rotated.jpg": [

@@ -179,7 +179,7 @@ dropZone.addEventListener('drop', event => {
   classify(event.dataTransfer.files[0]);
 });
 
-for (const label of ['Beagle', 'Golden Retriever', 'Shiba Inu']) {
+for (const label of ['Beagle', 'Dalmatian', 'Shiba Inu']) {
   const button = document.createElement('button');
   button.type = 'button';
   const image = document.createElement('img');

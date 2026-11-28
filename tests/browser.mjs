@@ -60,6 +60,7 @@ try {
     assert.equal(names.length, 5);
     const original = expected[reference];
     assert.equal(names[0], original[0].label);
+    if (!upload) assert.equal(names[0], label);
     for (const { label: breed, confidence } of predictions) {
       const matching = original.find(item => item.label === breed);
       if (matching) assert.ok(Math.abs(matching.confidence - confidence) < 0.02, `${breed}: ${confidence} vs ${matching.confidence}`);
@@ -114,7 +115,8 @@ try {
   if (process.env.DOG_TEST_DEVICE) await photoDialog.getByRole('button', { name: 'Close photo' }).tap();
   else await page.keyboard.press('Escape');
   await photoDialog.waitFor({ state: 'hidden' });
-  const repeated = await classify({ label: 'Golden Retriever' });
+  const repeated = await classify({ label: 'Dalmatian' });
+  await classify({ label: 'Shiba Inu' });
   assert.equal(getModelRequests().length, downloadCount);
   assert.equal(repeated.sessionReused, true);
   assert.equal(repeated.loadMs, 0);

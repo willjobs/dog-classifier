@@ -94,7 +94,7 @@ try {
   if (process.env.DOG_TEST_EXPECT_PROVIDER) assert.equal(cold.backend, process.env.DOG_TEST_EXPECT_PROVIDER);
   const count = modelRequests().length;
   assert.ok(count > 0);
-  const repeated = await classify('Golden Retriever');
+  const repeated = await classify('Dalmatian');
   assert.equal(repeated.sessionReused, true);
   assert.equal(modelRequests().length, count);
   const cacheDeadline = Date.now() + 8000;
