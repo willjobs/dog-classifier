@@ -510,13 +510,6 @@ progress {
   .hero { margin-bottom: .35rem; }
   .workspace { gap: .45rem; }
   .card { padding-block: .3rem; }
-  .photo-card h2 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
   .photo-input:has(#preview:not([hidden])) { grid-template-columns: minmax(0, 1fr) 3.25rem; }
   #preview { height: 3.25rem; }
   .upload, .photo-card:has(#preview:not([hidden])) .upload { min-height: 3.25rem; }
