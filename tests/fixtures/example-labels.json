@@ -1,0 +1,602 @@
+[
+  {
+    "file": "affenpinscher.jpg",
+    "label": "Affenpinscher"
+  },
+  {
+    "file": "afghanhound.jpg",
+    "label": "Afghan Hound"
+  },
+  {
+    "file": "africanhuntingdog.jpg",
+    "label": "African Hunting Dog"
+  },
+  {
+    "file": "airedaleterrier.jpg",
+    "label": "Airedale Terrier"
+  },
+  {
+    "file": "akita.jpg",
+    "label": "Akita"
+  },
+  {
+    "file": "americanstaffordshireterrier.jpg",
+    "label": "American Staffordshire Terrier"
+  },
+  {
+    "file": "anatolianshepherddog.jpg",
+    "label": "Anatolian Shepherd Dog"
+  },
+  {
+    "file": "appenzeller.jpg",
+    "label": "Appenzeller"
+  },
+  {
+    "file": "australiancattledog.jpg",
+    "label": "Australian Cattle Dog"
+  },
+  {
+    "file": "australianshepherd.jpg",
+    "label": "Australian Shepherd"
+  },
+  {
+    "file": "australianterrier.jpg",
+    "label": "Australian Terrier"
+  },
+  {
+    "file": "basenji.jpg",
+    "label": "Basenji"
+  },
+  {
+    "file": "bassethound.jpg",
+    "label": "Basset Hound"
+  },
+  {
+    "file": "beagle.jpg",
+    "label": "Beagle"
+  },
+  {
+    "file": "bedlingtonterrier.jpg",
+    "label": "Bedlington Terrier"
+  },
+  {
+    "file": "bernesemountaindog.jpg",
+    "label": "Bernese Mountain Dog"
+  },
+  {
+    "file": "bichonfrise.jpg",
+    "label": "Bichon Frise"
+  },
+  {
+    "file": "black-and-tancoonhound.jpg",
+    "label": "Black-And-Tan Coonhound"
+  },
+  {
+    "file": "blenheimspaniel.jpg",
+    "label": "Blenheim Spaniel"
+  },
+  {
+    "file": "bloodhound.jpg",
+    "label": "Bloodhound"
+  },
+  {
+    "file": "bluetick.jpg",
+    "label": "Bluetick"
+  },
+  {
+    "file": "bordercollie.jpg",
+    "label": "Border Collie"
+  },
+  {
+    "file": "borderterrier.jpg",
+    "label": "Border Terrier"
+  },
+  {
+    "file": "borzoi.jpg",
+    "label": "Borzoi"
+  },
+  {
+    "file": "bostonterrier.jpg",
+    "label": "Boston Terrier"
+  },
+  {
+    "file": "bouvierdesflandres.jpg",
+    "label": "Bouvier Des Flandres"
+  },
+  {
+    "file": "boxer.jpg",
+    "label": "Boxer"
+  },
+  {
+    "file": "boykinspaniel.jpg",
+    "label": "Boykin Spaniel"
+  },
+  {
+    "file": "brabancongriffon.jpg",
+    "label": "Brabancon Griffon"
+  },
+  {
+    "file": "briard.jpg",
+    "label": "Briard"
+  },
+  {
+    "file": "brittanyspaniel.jpg",
+    "label": "Brittany Spaniel"
+  },
+  {
+    "file": "bullmastiff.jpg",
+    "label": "Bull Mastiff"
+  },
+  {
+    "file": "bullterrier.jpg",
+    "label": "Bull Terrier"
+  },
+  {
+    "file": "cairnterrier.jpg",
+    "label": "Cairn Terrier"
+  },
+  {
+    "file": "canecorso.jpg",
+    "label": "Cane Corso"
+  },
+  {
+    "file": "cardiganwelshcorgi.jpg",
+    "label": "Cardigan Welsh Corgi"
+  },
+  {
+    "file": "carolinadog.jpg",
+    "label": "Carolina Dog"
+  },
+  {
+    "file": "cavalierkingcharlesspaniel.jpg",
+    "label": "Cavalier King Charles Spaniel"
+  },
+  {
+    "file": "chesapeakebayretriever.jpg",
+    "label": "Chesapeake Bay Retriever"
+  },
+  {
+    "file": "chihuahua.jpg",
+    "label": "Chihuahua"
+  },
+  {
+    "file": "chinesecrested.jpg",
+    "label": "Chinese Crested"
+  },
+  {
+    "file": "chineseshar-pei.jpg",
+    "label": "Chinese Shar-Pei"
+  },
+  {
+    "file": "chowchow.jpg",
+    "label": "Chow Chow"
+  },
+  {
+    "file": "clumber.jpg",
+    "label": "Clumber"
+  },
+  {
+    "file": "cockapoo.jpg",
+    "label": "Cockapoo"
+  },
+  {
+    "file": "cockerspaniel.jpg",
+    "label": "Cocker Spaniel"
+  },
+  {
+    "file": "collie.jpg",
+    "label": "Collie"
+  },
+  {
+    "file": "cotondetulear.jpg",
+    "label": "Coton de Tulear"
+  },
+  {
+    "file": "curly-coatedretriever.jpg",
+    "label": "Curly-Coated Retriever"
+  },
+  {
+    "file": "dachshund.jpg",
+    "label": "Dachshund"
+  },
+  {
+    "file": "dalmatian.jpg",
+    "label": "Dalmatian"
+  },
+  {
+    "file": "dandiedinmont.jpg",
+    "label": "Dandie Dinmont"
+  },
+  {
+    "file": "dhole.jpg",
+    "label": "Dhole"
+  },
+  {
+    "file": "doberman.jpg",
+    "label": "Doberman"
+  },
+  {
+    "file": "doguesdebordeaux.jpg",
+    "label": "Dogues de Bordeaux"
+  },
+  {
+    "file": "englishbulldog.jpg",
+    "label": "English Bulldog"
+  },
+  {
+    "file": "englishfoxhound.jpg",
+    "label": "English Foxhound"
+  },
+  {
+    "file": "englishmastiff.jpg",
+    "label": "English Mastiff"
+  },
+  {
+    "file": "englishsetter.jpg",
+    "label": "English Setter"
+  },
+  {
+    "file": "englishspringer.jpg",
+    "label": "English Springer"
+  },
+  {
+    "file": "entlebuchermountaindog.jpg",
+    "label": "Entlebucher Mountain Dog"
+  },
+  {
+    "file": "eskimodog.jpg",
+    "label": "Eskimo Dog"
+  },
+  {
+    "file": "flat-coatedretriever.jpg",
+    "label": "Flat-Coated Retriever"
+  },
+  {
+    "file": "frenchbulldog.jpg",
+    "label": "French Bulldog"
+  },
+  {
+    "file": "germanshepherd.jpg",
+    "label": "German Shepherd"
+  },
+  {
+    "file": "germanshort-hairedpointer.jpg",
+    "label": "German Short-Haired Pointer"
+  },
+  {
+    "file": "germanwirehairedpointer.jpg",
+    "label": "German Wirehaired Pointer"
+  },
+  {
+    "file": "giantschnauzer.jpg",
+    "label": "Giant Schnauzer"
+  },
+  {
+    "file": "goldendoodle.jpg",
+    "label": "Goldendoodle"
+  },
+  {
+    "file": "goldenretriever.jpg",
+    "label": "Golden Retriever"
+  },
+  {
+    "file": "gordonsetter.jpg",
+    "label": "Gordon Setter"
+  },
+  {
+    "file": "greatdane.jpg",
+    "label": "Great Dane"
+  },
+  {
+    "file": "greaterswissmountaindog.jpg",
+    "label": "Greater Swiss Mountain Dog"
+  },
+  {
+    "file": "greatpyrenees.jpg",
+    "label": "Great Pyrenees"
+  },
+  {
+    "file": "groenendael.jpg",
+    "label": "Groenendael"
+  },
+  {
+    "file": "havanese.jpg",
+    "label": "Havanese"
+  },
+  {
+    "file": "ibizanhound.jpg",
+    "label": "Ibizan Hound"
+  },
+  {
+    "file": "irishsetter.jpg",
+    "label": "Irish Setter"
+  },
+  {
+    "file": "irishterrier.jpg",
+    "label": "Irish Terrier"
+  },
+  {
+    "file": "irishwaterspaniel.jpg",
+    "label": "Irish Water Spaniel"
+  },
+  {
+    "file": "irishwolfhound.jpg",
+    "label": "Irish Wolfhound"
+  },
+  {
+    "file": "italiangreyhound.jpg",
+    "label": "Italian Greyhound"
+  },
+  {
+    "file": "japanesespaniel.jpg",
+    "label": "Japanese Spaniel"
+  },
+  {
+    "file": "keeshond.jpg",
+    "label": "Keeshond"
+  },
+  {
+    "file": "kelpie.jpg",
+    "label": "Kelpie"
+  },
+  {
+    "file": "kerryblueterrier.jpg",
+    "label": "Kerry Blue Terrier"
+  },
+  {
+    "file": "komondor.jpg",
+    "label": "Komondor"
+  },
+  {
+    "file": "kuvasz.jpg",
+    "label": "Kuvasz"
+  },
+  {
+    "file": "labradoodle.jpg",
+    "label": "Labradoodle"
+  },
+  {
+    "file": "labradorretriever.jpg",
+    "label": "Labrador Retriever"
+  },
+  {
+    "file": "lagottoromagnolo.jpg",
+    "label": "Lagotto Romagnolo"
+  },
+  {
+    "file": "lakelandterrier.jpg",
+    "label": "Lakeland Terrier"
+  },
+  {
+    "file": "leonberg.jpg",
+    "label": "Leonberg"
+  },
+  {
+    "file": "lhasa.jpg",
+    "label": "Lhasa"
+  },
+  {
+    "file": "malamute.jpg",
+    "label": "Malamute"
+  },
+  {
+    "file": "malinois.jpg",
+    "label": "Malinois"
+  },
+  {
+    "file": "maltesedog.jpg",
+    "label": "Maltese Dog"
+  },
+  {
+    "file": "mexicanhairless.jpg",
+    "label": "Mexican Hairless"
+  },
+  {
+    "file": "miniatureamericanshepherd.jpg",
+    "label": "Miniature American Shepherd"
+  },
+  {
+    "file": "miniaturepinscher.jpg",
+    "label": "Miniature Pinscher"
+  },
+  {
+    "file": "miniaturepoodle.jpg",
+    "label": "Miniature Poodle"
+  },
+  {
+    "file": "miniatureschnauzer.jpg",
+    "label": "Miniature Schnauzer"
+  },
+  {
+    "file": "newfoundland.jpg",
+    "label": "Newfoundland"
+  },
+  {
+    "file": "norfolkterrier.jpg",
+    "label": "Norfolk Terrier"
+  },
+  {
+    "file": "norwegianelkhound.jpg",
+    "label": "Norwegian Elkhound"
+  },
+  {
+    "file": "norwichterrier.jpg",
+    "label": "Norwich Terrier"
+  },
+  {
+    "file": "novascotiaducktollingretriever.jpg",
+    "label": "Nova Scotia Duck Tolling Retriever"
+  },
+  {
+    "file": "oldenglishsheepdog.jpg",
+    "label": "Old English Sheepdog"
+  },
+  {
+    "file": "otterhound.jpg",
+    "label": "Otterhound"
+  },
+  {
+    "file": "papillon.jpg",
+    "label": "Papillon"
+  },
+  {
+    "file": "pekingese.jpg",
+    "label": "Pekingese"
+  },
+  {
+    "file": "pembrokewelshcorgi.jpg",
+    "label": "Pembroke Welsh Corgi"
+  },
+  {
+    "file": "pomeranian.jpg",
+    "label": "Pomeranian"
+  },
+  {
+    "file": "portuguesewaterdog.jpg",
+    "label": "Portuguese Water Dog"
+  },
+  {
+    "file": "pug.jpg",
+    "label": "Pug"
+  },
+  {
+    "file": "ratterrier.jpg",
+    "label": "Rat Terrier"
+  },
+  {
+    "file": "redbone.jpg",
+    "label": "Redbone"
+  },
+  {
+    "file": "rhodesianridgeback.jpg",
+    "label": "Rhodesian Ridgeback"
+  },
+  {
+    "file": "rottweiler.jpg",
+    "label": "Rottweiler"
+  },
+  {
+    "file": "russellterrier.jpg",
+    "label": "Russell Terrier"
+  },
+  {
+    "file": "saintbernard.jpg",
+    "label": "Saint Bernard"
+  },
+  {
+    "file": "saluki.jpg",
+    "label": "Saluki"
+  },
+  {
+    "file": "samoyed.jpg",
+    "label": "Samoyed"
+  },
+  {
+    "file": "schipperke.jpg",
+    "label": "Schipperke"
+  },
+  {
+    "file": "scottishdeerhound.jpg",
+    "label": "Scottish Deerhound"
+  },
+  {
+    "file": "scottishterrier.jpg",
+    "label": "Scottish Terrier"
+  },
+  {
+    "file": "sealyhamterrier.jpg",
+    "label": "Sealyham Terrier"
+  },
+  {
+    "file": "shetlandsheepdog.jpg",
+    "label": "Shetland Sheepdog"
+  },
+  {
+    "file": "shibainu.jpg",
+    "label": "Shiba Inu"
+  },
+  {
+    "file": "shih-tzu.jpg",
+    "label": "Shih-Tzu"
+  },
+  {
+    "file": "siberianhusky.jpg",
+    "label": "Siberian Husky"
+  },
+  {
+    "file": "silkyterrier.jpg",
+    "label": "Silky Terrier"
+  },
+  {
+    "file": "soft-coatedwheatenterrier.jpg",
+    "label": "Soft-Coated Wheaten Terrier"
+  },
+  {
+    "file": "staffordshirebullterrier.jpg",
+    "label": "Staffordshire Bullterrier"
+  },
+  {
+    "file": "standardpoodle.jpg",
+    "label": "Standard Poodle"
+  },
+  {
+    "file": "standardschnauzer.jpg",
+    "label": "Standard Schnauzer"
+  },
+  {
+    "file": "sussexspaniel.jpg",
+    "label": "Sussex Spaniel"
+  },
+  {
+    "file": "tibetanmastiff.jpg",
+    "label": "Tibetan Mastiff"
+  },
+  {
+    "file": "tibetanterrier.jpg",
+    "label": "Tibetan Terrier"
+  },
+  {
+    "file": "toypoodle.jpg",
+    "label": "Toy Poodle"
+  },
+  {
+    "file": "toyterrier.jpg",
+    "label": "Toy Terrier"
+  },
+  {
+    "file": "vizsla.jpg",
+    "label": "Vizsla"
+  },
+  {
+    "file": "walkerhound.jpg",
+    "label": "Walker Hound"
+  },
+  {
+    "file": "weimaraner.jpg",
+    "label": "Weimaraner"
+  },
+  {
+    "file": "welshspringerspaniel.jpg",
+    "label": "Welsh Springer Spaniel"
+  },
+  {
+    "file": "westhighlandwhiteterrier.jpg",
+    "label": "West Highland White Terrier"
+  },
+  {
+    "file": "whippet.jpg",
+    "label": "Whippet"
+  },
+  {
+    "file": "wire-hairedfoxterrier.jpg",
+    "label": "Wire-Haired Fox Terrier"
+  },
+  {
+    "file": "wirehairedpointinggriffon.jpg",
+    "label": "Wirehaired Pointing Griffon"
+  },
+  {
+    "file": "yorkshireterrier.jpg",
+    "label": "Yorkshire Terrier"
+  }
+]

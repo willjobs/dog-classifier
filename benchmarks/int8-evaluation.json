@@ -1,0 +1,141 @@
+{
+  "images": 120,
+  "labeled": 120,
+  "classCoverage": 120,
+  "unmappedFiles": [],
+  "paths": {
+    "pytorch": {
+      "bytes": 103489479,
+      "correctTop1": 93,
+      "correctTop5": 116,
+      "top1Agreement": 120,
+      "meanAbsProbabilityDelta": 0.0,
+      "maxAbsProbabilityDelta": 0.0,
+      "meanMsPerImage": 10.163088325000066,
+      "disagreements": []
+    },
+    "fp32": {
+      "bytes": 102719674,
+      "correctTop1": 93,
+      "correctTop5": 116,
+      "top1Agreement": 120,
+      "meanAbsProbabilityDelta": 5.199560337842968e-09,
+      "maxAbsProbabilityDelta": 2.7120113372802734e-06,
+      "meanMsPerImage": 7.514857591666176,
+      "disagreements": []
+    },
+    "int8": {
+      "bytes": 26288945,
+      "correctTop1": 94,
+      "correctTop5": 116,
+      "top1Agreement": 112,
+      "meanAbsProbabilityDelta": 0.0005347892292775214,
+      "maxAbsProbabilityDelta": 0.21490216255187988,
+      "meanMsPerImage": 6.447195283333447,
+      "disagreements": [
+        {
+          "file": "borzoi.jpg",
+          "label": "Borzoi",
+          "reference": "Saluki",
+          "referenceConfidence": 0.39444610476493835,
+          "prediction": "Borzoi",
+          "confidence": 0.348783016204834
+        },
+        {
+          "file": "canecorso.jpg",
+          "label": "Cane Corso",
+          "reference": "Chinese Shar-Pei",
+          "referenceConfidence": 0.5568051934242249,
+          "prediction": "Cane Corso",
+          "confidence": 0.6211418509483337
+        },
+        {
+          "file": "italiangreyhound.jpg",
+          "label": "Italian Greyhound",
+          "reference": "Italian Greyhound",
+          "referenceConfidence": 0.3051563501358032,
+          "prediction": "Ibizan Hound",
+          "confidence": 0.30918943881988525
+        },
+        {
+          "file": "lhasa.jpg",
+          "label": "Lhasa",
+          "reference": "Norfolk Terrier",
+          "referenceConfidence": 0.43904706835746765,
+          "prediction": "Border Terrier",
+          "confidence": 0.4264496862888336
+        },
+        {
+          "file": "miniatureschnauzer.jpg",
+          "label": "Miniature Schnauzer",
+          "reference": "Standard Schnauzer",
+          "referenceConfidence": 0.32273390889167786,
+          "prediction": "Scottish Terrier",
+          "confidence": 0.4141366481781006
+        },
+        {
+          "file": "oldenglishsheepdog.jpg",
+          "label": "Old English Sheepdog",
+          "reference": "Old English Sheepdog",
+          "referenceConfidence": 0.4502256512641907,
+          "prediction": "Bedlington Terrier",
+          "confidence": 0.45871737599372864
+        },
+        {
+          "file": "samoyed.jpg",
+          "label": "Samoyed",
+          "reference": "Eskimo Dog",
+          "referenceConfidence": 0.4955648183822632,
+          "prediction": "Samoyed",
+          "confidence": 0.5218183994293213
+        },
+        {
+          "file": "tibetanmastiff.jpg",
+          "label": "Tibetan Mastiff",
+          "reference": "Otterhound",
+          "referenceConfidence": 0.342817485332489,
+          "prediction": "Irish Wolfhound",
+          "confidence": 0.2957790791988373
+        }
+      ]
+    }
+  },
+  "dataset": "Tracked example_dogs JPEGs, every fifth file reserved for calibration",
+  "calibrationFiles": [
+    "affenpinscher.jpg",
+    "americanstaffordshireterrier.jpg",
+    "australianterrier.jpg",
+    "bernesemountaindog.jpg",
+    "bluetick.jpg",
+    "bouvierdesflandres.jpg",
+    "brittanyspaniel.jpg",
+    "cardiganwelshcorgi.jpg",
+    "chinesecrested.jpg",
+    "cockerspaniel.jpg",
+    "dalmatian.jpg",
+    "englishbulldog.jpg",
+    "entlebuchermountaindog.jpg",
+    "germanshort-hairedpointer.jpg",
+    "gordonsetter.jpg",
+    "havanese.jpg",
+    "irishwolfhound.jpg",
+    "kerryblueterrier.jpg",
+    "lagottoromagnolo.jpg",
+    "malinois.jpg",
+    "miniaturepoodle.jpg",
+    "norwichterrier.jpg",
+    "pekingese.jpg",
+    "ratterrier.jpg",
+    "saintbernard.jpg",
+    "scottishterrier.jpg",
+    "siberianhusky.jpg",
+    "standardschnauzer.jpg",
+    "toyterrier.jpg",
+    "westhighlandwhiteterrier.jpg"
+  ],
+  "int8Artifact": {
+    "file": "int8-qdq.onnx",
+    "bytes": 26288945,
+    "sha256": "bb3d7f59a1acaea400252dfe628ac69fc12bd8ee9316c3f8d4766324363889d7"
+  }
+}
