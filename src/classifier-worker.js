@@ -25,6 +25,7 @@ self.onmessage = ({ data: { id, file, root } }) => {
         });
         return;
       }
+      self.postMessage({ id, phase: 'photo-ready' });
       const tensor = preprocess(image, manifest.input);
       classifier ??= createClassifier(root, manifest, status => self.postMessage({ id: activeId, ...status }));
       activeId = id;

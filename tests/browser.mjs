@@ -44,12 +44,17 @@ try {
   const manifest = JSON.parse(await readFile(path.join(root, 'models/manifest.json')));
   const expected = JSON.parse(await readFile(new URL('./reference.json', import.meta.url)));
   const getModelRequests = () => requests.filter(request => request.endsWith('.onnx'));
+  const examplePicker = page.getByRole('button', { name: 'Try another example' });
+  const selectedPhoto = page.getByRole('button', { name: 'Enlarge selected photo' });
 
   async function classify({ label, upload, reference = label }) {
     await page.evaluate(() => { window.classifierEvents.length = 0; });
     const started = performance.now();
     if (upload) await page.locator('#file').setInputFiles(upload);
-    else await page.getByRole('button', { name: label, exact: true }).click();
+    else {
+      if (await examplePicker.isVisible()) await examplePicker.click();
+      await page.getByRole('button', { name: label, exact: true }).click();
+    }
     const handle = await page.waitForFunction(() => window.classifierEvents.find(event => event.result || event.error));
     const event = await handle.jsonValue();
     assert.ok(event.result, JSON.stringify(await page.evaluate(() => window.classifierEvents.slice(-8))));
@@ -75,6 +80,7 @@ try {
       { width: 390, height: 664 },
       { width: 320, height: 568 },
       { width: 750, height: 342 },
+      { width: 568, height: 320 },
     ];
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
@@ -109,8 +115,36 @@ try {
   await aboutDialog.getByRole('button', { name: 'Close about the model' }).click();
   await aboutDialog.waitFor({ state: 'hidden' });
   const cold = await classify({ label: 'Beagle' });
-  await page.getByRole('button', { name: 'Beagle', pressed: true, exact: true }).waitFor();
+  await selectedPhoto.waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Beagle', exact: true }).count(), 0);
+  await examplePicker.click();
+  const examplesDialog = page.getByRole('dialog', { name: 'Try another example' });
+  await examplesDialog.getByRole('button', { name: 'Beagle', pressed: true, exact: true }).waitFor();
+  await examplesDialog.getByRole('button', { name: 'Close examples' }).click();
+  await examplesDialog.waitFor({ state: 'hidden' });
   await assertFitsOnScreen('Results');
+  const startingViewport = page.viewportSize();
+  for (const viewport of [{ width: 390, height: 664 }, { width: 750, height: 342 }]) {
+    await page.setViewportSize(viewport);
+    const photo = await selectedPhoto.boundingBox();
+    const panel = await page.getByRole('region', { name: 'Breed predictions' }).boundingBox();
+    if (viewport.width < viewport.height) {
+      assert.ok(photo.height >= viewport.height * .4);
+      assert.ok(photo.y + photo.height <= panel.y);
+    } else {
+      assert.ok(photo.width >= (photo.width + panel.width) * .4);
+      assert.ok(photo.x + photo.width <= panel.x);
+    }
+  }
+  if (process.env.DOG_TEST_DEVICE) await selectedPhoto.tap();
+  else await selectedPhoto.click();
+  const selectedDialog = page.getByRole('dialog', { name: 'Selected photo' });
+  await selectedDialog.waitFor();
+  assert.equal(await selectedDialog.locator('img').getAttribute('src'), await page.locator('#preview').getAttribute('src'));
+  assert.equal((await selectedDialog.boundingBox()).width, 750);
+  await selectedDialog.getByRole('button', { name: 'Close photo' }).click();
+  await selectedDialog.waitFor({ state: 'hidden' });
+  await page.setViewportSize(startingViewport);
   const downloadCount = getModelRequests().length;
   assert.ok(downloadCount >= 1);
   assert.equal(cold.source, 'fetch');
@@ -150,6 +184,7 @@ try {
   else await page.keyboard.press('Escape');
   await photoDialog.waitFor({ state: 'hidden' });
   const repeated = await classify({ label: 'Dalmatian' });
+  await examplesDialog.waitFor({ state: 'hidden' });
   assert.equal(await page.locator('#predictions li').first().locator('span').last().textContent(), '>99.99%');
   await classify({ label: 'Shiba Inu' });
   assert.equal(await page.locator('#examples button[aria-pressed="true"]').textContent(), 'Shiba Inu');
@@ -204,6 +239,16 @@ try {
   await page.getByText('Choose a valid JPEG or PNG image.', { exact: true }).waitFor();
   assert.equal(await page.getByRole('button', { name: 'Try again', exact: true }).isVisible(), false);
   assert.equal(getModelRequests().length, warmCount);
+  await page.reload();
+  await page.locator('#file').setInputFiles({
+    name: 'damaged.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image'),
+  });
+  await page.getByText('Choose a valid JPEG or PNG image.', { exact: true }).waitFor();
+  assert.equal(await examplePicker.isVisible(), false);
+  await classify({ upload: fileURLToPath(new URL('./fixtures/rotated.jpg', import.meta.url)), reference: 'rotated.jpg' });
+  await selectedPhoto.waitFor();
+  assert.equal(await examplePicker.isVisible(), true);
+  assert.equal(await page.getByText('Change photo', { exact: true }).isVisible(), true);
   const evaluations = [];
   if (process.env.DOG_TEST_EVALUATE) {
     const bundle = await build({

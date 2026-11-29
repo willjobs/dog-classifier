@@ -59,7 +59,11 @@ async function classify(label, upload) {
     const key = element['element-6066-11e4-a52e-4f735466cecf'];
     await call(`/element/${key}/value`, { text: upload, value: [upload] });
   } else {
-    await run('Array.from(document.querySelectorAll("#examples button")).find(b => b.textContent === arguments[0]).click();', label);
+    await run(`
+      const picker = document.querySelector('#choose-example');
+      if (!picker.hidden) picker.click();
+      Array.from(document.querySelectorAll('#examples button')).find(b => b.textContent === arguments[0]).click();
+    `, label);
   }
 
   const deadline = Date.now() + 45_000;

@@ -14,15 +14,20 @@
       </header>
       <div class="workspace">
         <section class="card photo-card" aria-label="Photo input">
-          <div class="photo-input">
-            <label class="upload" id="drop-zone">
+          <button class="selected-photo" id="enlarge-photo" type="button" aria-label="Enlarge selected photo" aria-haspopup="dialog" hidden>
+            <img id="preview" alt="">
+          </button>
+          <div class="photo-actions">
+            <label class="upload">
               <input id="file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
               <span class="upload-instructions">
                 <strong>Choose a photo</strong>
                 <span><span class="drag-hint">or drop a </span>JPEG or PNG</span>
               </span>
+              <span class="change-photo">Change photo</span>
             </label>
-            <img id="preview" alt="Selected dog photo" hidden>
+            <button id="choose-example" class="choose-example" type="button" aria-haspopup="dialog" hidden>Try another example</button>
+            <button class="photo-about" type="button" aria-label="About the model" aria-haspopup="dialog">About</button>
           </div>
           <div class="examples">
             <p>Try an example</p>
@@ -46,9 +51,16 @@
     <dialog class="about-dialog" aria-labelledby="about-title">
       <h2 id="about-title">About the model</h2>
       <p>This classifier uses a ResNet-50 fine-tuned with fastai on internet photos of 150 dog breeds.</p>
+      <p>Photos stay in your browser.</p>
       <p><a href="./dog_breeds.html">Browse all supported breeds</a> · <a href="https://github.com/willjobs/dog-classifier">View training code</a></p>
       <form method="dialog">
         <button class="dialog-close" type="submit" aria-label="Close about the model" autofocus>×</button>
+      </form>
+    </dialog>
+    <dialog class="examples-dialog" aria-labelledby="examples-title">
+      <h2 id="examples-title">Try another example</h2>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="Close examples" autofocus>×</button>
       </form>
     </dialog>
     <dialog class="photo-preview" aria-labelledby="photo-preview-caption">
