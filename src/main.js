@@ -9,6 +9,7 @@ const progress = document.querySelector('#progress');
 const predictions = document.querySelector('#predictions');
 const backend = document.querySelector('#backend');
 const retry = document.querySelector('#retry');
+const examples = document.querySelector('#examples');
 const aboutDialog = document.querySelector('.about-dialog');
 const photoDialog = document.querySelector('.photo-preview');
 const dialogImage = photoDialog.querySelector('.photo-preview-image');
@@ -19,10 +20,18 @@ let worker;
 let currentId = 0;
 let previewUrl;
 let latestFile;
+let selectedExample;
 let lastAnnouncement = 0;
 
 function exampleUrl(label) {
   return new URL(`example_dogs/${encodeURIComponent(label.replaceAll(' ', '').toLowerCase())}.jpg`, root);
+}
+
+function formatConfidence(confidence) {
+  const percent = 100 * confidence;
+  if (percent > 99.99) return '>99.99%';
+  if (percent > 0 && percent < 0.01) return '<0.01%';
+  return `${percent.toFixed(2)}%`;
 }
 
 function predictionPhoto(label) {
@@ -59,17 +68,11 @@ function predictionPhoto(label) {
 function render(results) {
   const rows = results.map(({ label, confidence }) => {
     const row = document.createElement('li');
-    const description = document.createElement('div');
     const name = document.createElement('strong');
     name.textContent = label;
-    const meter = document.createElement('meter');
-    meter.max = 1;
-    meter.value = confidence;
-    meter.setAttribute('aria-label', `${label} confidence`);
-    description.append(name, meter);
     const value = document.createElement('span');
-    value.textContent = `${(100 * confidence).toFixed(2)}%`;
-    row.append(predictionPhoto(label), description, value);
+    value.textContent = formatConfidence(confidence);
+    row.append(predictionPhoto(label), name, value);
     return row;
   });
   predictions.replaceChildren(...rows);
@@ -77,6 +80,7 @@ function render(results) {
 }
 
 function showFailure(message, canRetry = true) {
+  status.dataset.state = 'error';
   status.textContent = message;
   progress.hidden = true;
   retry.hidden = !canRetry;
@@ -89,10 +93,10 @@ function createWorker() {
     worker = undefined;
     showFailure('The classifier could not start. Try again or open the app in a current browser.');
   });
-  instance.addEventListener('message', ({ data: { id, error, result, phase, received, total, source } }) => {
+  instance.addEventListener('message', ({ data: { id, error, canRetry, result, phase, received, total, source } }) => {
     if (id !== currentId) return;
     if (error) {
-      showFailure(error);
+      showFailure(error, canRetry);
       return;
     }
     if (phase === 'download') {
@@ -117,7 +121,7 @@ function createWorker() {
     if (result) {
       render(result.predictions);
       status.textContent = 'Five most likely breeds';
-      backend.textContent = `Runs locally · ${result.metrics.backend === 'webgpu' ? 'WebGPU' : 'WebAssembly'}`;
+      backend.textContent = `Runtime: ${result.metrics.backend === 'webgpu' ? 'WebGPU' : 'WebAssembly'}`;
       backend.hidden = false;
     }
   });
@@ -126,16 +130,20 @@ function createWorker() {
 
 function reset() {
   if (photoDialog.open) photoDialog.close();
+  delete status.dataset.state;
   predictions.hidden = true;
   backend.hidden = true;
   retry.hidden = true;
   progress.hidden = true;
 }
 
-function classify(file) {
+function classify(file, exampleButton) {
   if (!file) return;
   currentId++;
   latestFile = file;
+  selectedExample?.setAttribute('aria-pressed', 'false');
+  selectedExample = exampleButton;
+  selectedExample?.setAttribute('aria-pressed', 'true');
   reset();
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   preview.hidden = true;
@@ -171,7 +179,7 @@ document.addEventListener('keydown', event => {
   const hovered = predictions.querySelector('.prediction-photo:hover');
   if (hovered) hovered.dataset.previewDismissed = '';
 });
-retry.addEventListener('click', () => classify(latestFile));
+retry.addEventListener('click', () => classify(latestFile, selectedExample));
 dropZone.addEventListener('dragover', event => {
   event.preventDefault();
   dropZone.classList.add('dragging');
@@ -186,6 +194,7 @@ dropZone.addEventListener('drop', event => {
 for (const label of ['Beagle', 'Dalmatian', 'Shiba Inu']) {
   const button = document.createElement('button');
   button.type = 'button';
+  button.setAttribute('aria-pressed', 'false');
   const image = document.createElement('img');
   image.src = exampleUrl(label);
   image.alt = '';
@@ -200,10 +209,10 @@ for (const label of ['Beagle', 'Dalmatian', 'Shiba Inu']) {
       const response = await fetch(exampleUrl(label));
       if (!response.ok) throw new Error();
       const file = await response.blob();
-      if (id === currentId) classify(file);
+      if (id === currentId) classify(file, button);
     } catch {
       if (id === currentId) showFailure('That example could not be opened. Try again or choose a photo.', false);
     }
   });
-  document.querySelector('#examples').append(button);
+  examples.append(button);
 }

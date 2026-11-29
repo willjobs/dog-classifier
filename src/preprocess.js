@@ -3,6 +3,8 @@ import { decode } from 'fast-png';
 const MAX_PIXELS = 32_000_000;
 const SCALE = 1 << 22; // Pillow's 8-bit resize coefficient precision.
 
+export class ImageInputError extends Error {}
+
 function exifOrientation(view, start, length, neutralize = false) {
   if (length < 8) return 1;
   const end = start + length;
@@ -61,7 +63,7 @@ function pngOrientation(view) {
 
 function checkDimensions(width, height) {
   if (width < 1 || height < 1 || width * height > MAX_PIXELS || Math.max(width, height) > 16384) {
-    throw new Error('Choose an image under 32 megapixels and 16,384 pixels per side.');
+    throw new ImageInputError('Choose an image under 32 megapixels and 16,384 pixels per side.');
   }
 }
 
@@ -93,14 +95,14 @@ function decodePng(buffer) {
 }
 
 export async function decodeImage(blob) {
-  if (blob.size > 24 * 1024 * 1024) throw new Error('Choose a JPEG or PNG under 24 MiB.');
+  if (blob.size > 24 * 1024 * 1024) throw new ImageInputError('Choose a JPEG or PNG under 24 MiB.');
   const buffer = await blob.arrayBuffer();
   const view = new DataView(buffer);
   if (buffer.byteLength >= 24 && view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0x0d0a1a0a) {
     return decodePng(buffer);
   }
   if (buffer.byteLength < 4 || view.getUint16(0) !== 0xffd8) {
-    throw new Error('Choose a valid JPEG or PNG image.');
+    throw new ImageInputError('Choose a valid JPEG or PNG image.');
   }
   const orientation = jpegMetadata(view);
   const bitmap = await createImageBitmap(new Blob([buffer], { type: 'image/jpeg' }), {

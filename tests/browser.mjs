@@ -109,6 +109,7 @@ try {
   await aboutDialog.getByRole('button', { name: 'Close about the model' }).click();
   await aboutDialog.waitFor({ state: 'hidden' });
   const cold = await classify({ label: 'Beagle' });
+  await page.getByRole('button', { name: 'Beagle', pressed: true, exact: true }).waitFor();
   await assertFitsOnScreen('Results');
   const downloadCount = getModelRequests().length;
   assert.ok(downloadCount >= 1);
@@ -117,6 +118,12 @@ try {
   if (process.env.DOG_TEST_FAIL_PORTABLE) assert.equal(cold.variant, 'fp32');
   if (process.env.DOG_TEST_EXPECT_PROVIDER) assert.equal(cold.backend, process.env.DOG_TEST_EXPECT_PROVIDER);
   const photoButton = page.getByRole('button', { name: 'Enlarge Beagle photo' });
+  const [photoBounds, thumbnailBounds] = await Promise.all([
+    photoButton.boundingBox(), photoButton.locator('.prediction-thumbnail').boundingBox(),
+  ]);
+  assert.ok(photoBounds.width >= 44 && photoBounds.height >= 44, 'photo button must have a 44 px target');
+  assert.ok(thumbnailBounds.width <= photoBounds.width && thumbnailBounds.height <= photoBounds.height,
+    'thumbnail must fit in the photo button');
   const photoPopover = photoButton.locator('.photo-popover');
   const canHover = await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches);
   if (canHover) {
@@ -143,7 +150,9 @@ try {
   else await page.keyboard.press('Escape');
   await photoDialog.waitFor({ state: 'hidden' });
   const repeated = await classify({ label: 'Dalmatian' });
+  assert.equal(await page.locator('#predictions li').first().locator('span').last().textContent(), '>99.99%');
   await classify({ label: 'Shiba Inu' });
+  assert.equal(await page.locator('#examples button[aria-pressed="true"]').textContent(), 'Shiba Inu');
   assert.equal(getModelRequests().length, downloadCount);
   assert.equal(repeated.sessionReused, true);
   assert.equal(repeated.loadMs, 0);
@@ -174,9 +183,27 @@ try {
   const rotated = await classify({ upload: fileURLToPath(new URL('./fixtures/rotated.jpg', import.meta.url)),
     reference: 'rotated.jpg' });
   assert.equal(getModelRequests().length, warmCount);
-  await page.setViewportSize({ width: 380, height: 860 });
-  const viewportFits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-  assert.ok(viewportFits, 'mobile viewport must fit without horizontal scrolling');
+  assert.equal(await page.locator('#examples button[aria-pressed="true"]').count(), 0);
+  await page.locator('#file').setInputFiles(fileURLToPath(new URL('../example_dogs/germanshort-hairedpointer.jpg', import.meta.url)));
+  await page.getByText('Chesapeake Bay Retriever', { exact: true }).waitFor();
+  await assertFitsOnScreen('Long breed names');
+
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const zoomed = await page.evaluate(() => ({
+    pageWidth: document.documentElement.scrollWidth,
+    viewportWidth: innerWidth,
+    namesFit: Array.from(document.querySelectorAll('#predictions strong')).every(name => name.scrollWidth <= name.clientWidth),
+  }));
+  assert.ok(zoomed.pageWidth <= zoomed.viewportWidth && zoomed.namesFit, 'large text should reflow without clipping');
+  await page.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+
+  await page.locator('#file').setInputFiles({
+    name: 'damaged.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image'),
+  });
+  await page.getByText('Choose a valid JPEG or PNG image.', { exact: true }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Try again', exact: true }).isVisible(), false);
+  assert.equal(getModelRequests().length, warmCount);
   const evaluations = [];
   if (process.env.DOG_TEST_EVALUATE) {
     const bundle = await build({
