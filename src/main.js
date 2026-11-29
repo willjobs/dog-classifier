@@ -9,6 +9,7 @@ const progress = document.querySelector('#progress');
 const predictions = document.querySelector('#predictions');
 const backend = document.querySelector('#backend');
 const retry = document.querySelector('#retry');
+const aboutDialog = document.querySelector('.about-dialog');
 const photoDialog = document.querySelector('.photo-preview');
 const dialogImage = photoDialog.querySelector('.photo-preview-image');
 const dialogCaption = photoDialog.querySelector('.photo-preview-caption');
@@ -116,7 +117,7 @@ function createWorker() {
     if (result) {
       render(result.predictions);
       status.textContent = 'Five most likely breeds';
-      backend.textContent = `Processed on this device with ${result.metrics.backend === 'webgpu' ? 'WebGPU' : 'WebAssembly'}.`;
+      backend.textContent = `Runs locally · ${result.metrics.backend === 'webgpu' ? 'WebGPU' : 'WebAssembly'}`;
       backend.hidden = false;
     }
   });
@@ -159,9 +160,12 @@ fileInput.addEventListener('change', () => {
   fileInput.value = '';
 });
 preview.addEventListener('error', () => { preview.hidden = true; });
-photoDialog.addEventListener('click', event => {
-  if (event.target === photoDialog) photoDialog.close();
-});
+document.querySelector('#about-button').addEventListener('click', () => aboutDialog.showModal());
+for (const dialog of [aboutDialog, photoDialog]) {
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || photoDialog.open) return;
   const hovered = predictions.querySelector('.prediction-photo:hover');

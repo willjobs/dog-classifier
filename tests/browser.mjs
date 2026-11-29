@@ -68,6 +68,26 @@ try {
     return { ...metrics, totalMs: performance.now() - started };
   }
 
+  async function assertFitsOnScreen(state) {
+    const original = page.viewportSize();
+    const viewports = [
+      { width: 1280, height: 720 },
+      { width: 390, height: 664 },
+      { width: 320, height: 568 },
+      { width: 750, height: 342 },
+    ];
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      const { width, height } = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        height: document.documentElement.scrollHeight,
+      }));
+      assert.ok(width <= viewport.width && height <= viewport.height,
+        `${state} must fit ${viewport.width}×${viewport.height}, got ${width}×${height}`);
+    }
+    await page.setViewportSize(original);
+  }
+
   await page.goto(url);
   assert.equal(getModelRequests().length, 0);
   const examplePhotos = await page.locator('#examples img').evaluateAll(async images => {
@@ -82,7 +102,14 @@ try {
     assert.ok(width > 0 && Math.abs(width - height) <= 1, 'example photo must fit a square');
     assert.equal(fit, 'contain', 'show the whole example photo');
   }
+  await assertFitsOnScreen('Initial view');
+  await page.getByRole('button', { name: 'About the model' }).click();
+  const aboutDialog = page.getByRole('dialog', { name: 'About the model' });
+  await aboutDialog.getByRole('link', { name: 'Browse all supported breeds' }).waitFor();
+  await aboutDialog.getByRole('button', { name: 'Close about the model' }).click();
+  await aboutDialog.waitFor({ state: 'hidden' });
   const cold = await classify({ label: 'Beagle' });
+  await assertFitsOnScreen('Results');
   const downloadCount = getModelRequests().length;
   assert.ok(downloadCount >= 1);
   assert.equal(cold.source, 'fetch');

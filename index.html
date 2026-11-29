@@ -8,33 +8,27 @@
     <link rel="icon" href="data:,">
   </head>
   <body>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">🐾︎</span> Dog Breed Classifier</a>
-        <a href="https://willjobs.com">By Will Jobs</a>
-      </div>
-    </header>
     <main class="shell">
-      <section class="hero">
+      <header class="hero">
         <h1>What breed is <em>that dog?</em></h1>
-        <p>Choose a photo to see the model’s five most likely breeds.</p>
-      </section>
+      </header>
       <div class="workspace">
         <section class="card photo-card" aria-labelledby="photo-title">
           <h2 id="photo-title">Your photo</h2>
-          <label class="upload" id="drop-zone">
-            <input id="file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
-            <span class="upload-instructions">
-              <strong>Choose a photo</strong>
-              <span>or drop a JPEG or PNG here</span>
-            </span>
-          </label>
-          <img id="preview" alt="Selected dog photo" hidden>
+          <div class="photo-input">
+            <label class="upload" id="drop-zone">
+              <input id="file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+              <span class="upload-instructions">
+                <strong>Choose a photo</strong>
+                <span>or drop a JPEG or PNG here</span>
+              </span>
+            </label>
+            <img id="preview" alt="Selected dog photo" hidden>
+          </div>
           <div class="examples">
             <p>Try an example</p>
             <div class="example-buttons" id="examples"></div>
           </div>
-          <p class="privacy">Your photo stays in your browser.</p>
         </section>
         <section class="card results-card" aria-labelledby="results-title">
           <h2 id="results-title">Breed predictions</h2>
@@ -45,19 +39,26 @@
           <p id="backend" class="backend" hidden></p>
         </section>
       </div>
-      <details class="about">
-        <summary>About the model</summary>
-        <p>This classifier uses a ResNet-50 fine-tuned with fastai on internet photos of 150 dog breeds.</p>
-        <p><a href="./dog_breeds.html">Browse all supported breeds</a> · <a href="https://github.com/willjobs/dog-classifier">View training code</a></p>
-      </details>
+      <footer class="site-footer">
+        <p>Photos stay in your browser.</p>
+        <button id="about-button" type="button" aria-haspopup="dialog">About the model</button>
+      </footer>
     </main>
+    <dialog class="about-dialog" aria-labelledby="about-title">
+      <h2 id="about-title">About the model</h2>
+      <p>This classifier uses a ResNet-50 fine-tuned with fastai on internet photos of 150 dog breeds.</p>
+      <p><a href="./dog_breeds.html">Browse all supported breeds</a> · <a href="https://github.com/willjobs/dog-classifier">View training code</a></p>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="Close about the model" autofocus>×</button>
+      </form>
+    </dialog>
     <dialog class="photo-preview" aria-labelledby="photo-preview-caption">
       <figure>
         <img class="photo-preview-image" alt="">
         <figcaption class="photo-preview-caption" id="photo-preview-caption"></figcaption>
       </figure>
       <form method="dialog">
-        <button class="photo-preview-close" type="submit" aria-label="Close photo" autofocus>×</button>
+        <button class="dialog-close" type="submit" aria-label="Close photo" autofocus>×</button>
       </form>
     </dialog>
     <script type="module" src="/src/main.js"></script>
